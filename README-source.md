@@ -91,7 +91,7 @@ Hover over a title to see the full name, year, and a description.
   [2025: solved by AI LLMs](Advent-2025-AI.ipynb){Advent of Code 2025: AI LLM Edition: Using large language coding models to solve AoC puzzles}
   [Utility functions](AdventUtils.ipynb){Advent of Code Utilities (2022): Utility functions for Advent of Code puzzles}
 
-### ℇ Project Euler (Problems from [projecteuler.net](https://projecteuler.net))
+### 🌉 Project Euler (Problems from [projecteuler.net](https://projecteuler.net))
 
 - **Problems #1–100:**
   [by a human](Euler.ipynb){Project Euler #1–100 by a Human (2026): Solutions to the first 100 Project Euler math/programming problems}
