@@ -147,9 +147,10 @@ Hover over a title to see the full name, year, and a description.
   [Portmantout words](Portmantout.ipynb){A Short Portmantout Word (2020): Find a word that squishes together a bunch of words}
   [AI Provably shortest](Portmantout-optimal.ipynb){Provably Shortest Portmantout Word (2026): Google Gemini Neon AI found a provably shortest portmantout}
   [Claude's Provably shortest](Portmantout-optimal.ipynb){Another version (2026): Claude AI found a provably shortest portmantout}
-- **Word games:**
-  [Scrabble](Scrabble.ipynb){Scrabble Game Program (2017): Refactoring the Scrabble / Word with Friends game from Udacity 212}
+- **Scrabble:**
+  [Refactoring a Scrabble Player](Scrabble.ipynb){Scrabble Game Program (2017): Refactoring the Scrabble / Word with Friends game from Udacity 212}
   [Maximum Scoring Scrabble Board](MaxScrabble.ipynb){Finding a board that scores 4,046 points}
+- **Word games:**
   [Boggle / inverse Boggle](Boggle.ipynb){Boggle / Inverse Boggle (2020): Find all the words on a Boggle board; then find a board with a lot of words}
   [Ghost](Ghost.ipynb){Ghost: A Word game (2017): The word game Ghost (add letters, try to avoid making a word)}
   [NYT Spelling Bee](SpellingBee.ipynb){New York Times Spelling Bee (2020): Find the highest-scoring board}
