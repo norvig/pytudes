@@ -56,7 +56,7 @@ Hover over a title to see the full name, year, and a description.
 
 ### 🎲 Probability and Uncertainty
 
-- **Fundamentals:**
+- **Probability:**
   [A concrete introduction](Probability.ipynb){A Concrete Introduction to Probability (2018): Code and examples of the basic principles of Probability Theory}
   [Paradoxes and the reasonable person principle](ProbabilityParadox.ipynb){Probability, Paradox, and the Reasonable Person Principle (2016): Some classic paradoxes in Probability Theory, and how to think about disagreements}
   [Estimating with simulations](ProbabilitySimulation.ipynb){Estimating Probabilities with Simulations (2020): When the sample space is too complex, simulations can estimate probabilities}
@@ -133,11 +133,9 @@ Hover over a title to see the full name, year, and a description.
 - **Board games:**
   [Can't Stop](Cant-Stop.ipynb){Can't Stop (2018): Optimal play in a dice board game}
   [Mel's Konane board](Konane.ipynb){Mel's Konane Board (2021): Solving the game of Konane (Hawaiian checkers).}
-  [Scrabble](Scrabble.ipynb){Scrabble: Refactoring a Crossword Game Program (2017): Refactoring the Scrabble / Word with Friends game from Udacity 212}
-  [Maximum Scoring Scrabble Board](MaxScrabble.ipynb){Finding a board that scores 4,046 points}
 
 
-### 🔠 Word Puzzles
+### 🔠 Word Games and Puzzles
 
 - **Wordle:**
   [Wordle, Evil Wordle, Antiwordle, and Jotto](Jotto.ipynb){Wordle, Evil Wordle, Antiwordle, and Jotto (2020): The word guessing games Wordle, Evil Wordle, Antiwordle, and Jotto}
@@ -150,6 +148,8 @@ Hover over a title to see the full name, year, and a description.
   [AI Provably shortest](Portmantout-optimal.ipynb){Provably Shortest Portmantout Word (2026): Google Gemini Neon AI found a provably shortest portmantout}
   [Claude's Provably shortest](Portmantout-optimal.ipynb){Another version (2026): Claude AI found a provably shortest portmantout}
 - **Word games:**
+  [Scrabble](Scrabble.ipynb){Scrabble Game Program (2017): Refactoring the Scrabble / Word with Friends game from Udacity 212}
+  [Maximum Scoring Scrabble Board](MaxScrabble.ipynb){Finding a board that scores 4,046 points}
   [Boggle / inverse Boggle](Boggle.ipynb){Boggle / Inverse Boggle (2020): Find all the words on a Boggle board; then find a board with a lot of words}
   [Ghost](Ghost.ipynb){Ghost: A Word game (2017): The word game Ghost (add letters, try to avoid making a word)}
   [NYT Spelling Bee](SpellingBee.ipynb){New York Times Spelling Bee (2020): Find the highest-scoring board}
