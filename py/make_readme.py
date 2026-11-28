@@ -65,7 +65,7 @@ def main() -> None:
         sys.exit(f'README-source.md links to notebooks that are not in {NOTEBOOKS}: {", ".join(missing)}')
     leftover = re.findall(r'\]\([^)\n]*\.ipynb\)\{', readme)
     if leftover:
-        sys.exit(f'Could not parse {len(leftover)} notebook link(s); check for a missing "}}" or a line break inside a link.')
+        sys.exit(f'Could not parse {len(leftover)} notebook link(s), starting with "{leftover[0]}"; check for a missing "}}" or a line break inside a link.')
     TARGET.write_text(NOTE + readme, encoding='utf-8')
     print(f'Wrote {TARGET.name} with {len(files)} notebook links.')
 
