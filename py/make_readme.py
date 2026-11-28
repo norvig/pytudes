@@ -41,7 +41,7 @@ def notebook_link(label: str, file: str, tooltip: str) -> str:
     path  = urllib.parse.quote(name)
     title = re.match(r'(.*?) \(\d{4}\): ', tooltip) or re.match(r'(.*?): ', tooltip)
     title = title.group(1) if title else label
-    return (f'<a href="{NOTEBOOKS}{path}" title="{html.escape(tooltip)}">{label}</a>&nbsp;'
+    return (f'<a href="{NOTEBOOKS}{path}" title="{html.escape(tooltip)}">{label}</a>' # was &nbsp;
             f'<a href="{COLAB}{path}" title="Run &quot;{html.escape(title)}&quot; in Colab">'
             f'<img src="{ICON}" height="14" alt="[colab]"></a>')
 
