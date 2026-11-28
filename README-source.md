@@ -20,7 +20,7 @@ To continue the musical analogy, some people think of programming like [Spotify]
 # Index of Jupyter (IPython) Notebooks
 
 Click a title to see a notebook on GitHub, or click the
-<img src="https://colab.research.google.com/img/colab_favicon_256px.png" height="14" alt="[colab]"> icon next to it to run it in [**Colab**](https://colab.research.google.com) <img src="https://colab.research.google.com/img/colab_favicon_256px.png" height="14" alt="[colab]">.
+<img src="https://colab.research.google.com/img/colab_favicon_256px.png" height="14" alt="[colab]"> icon next to it to run it in [**Colab**](https://colab.research.google.com)<img src="https://colab.research.google.com/img/colab_favicon_256px.png" height="14" alt="[colab]">.
 Hover over a title to see the full name, year, and a description.
 
 ### 🆕 New in 2026
@@ -188,6 +188,7 @@ Hover over a title to see the full name, year, and a description.
   [Lisp interpreter](lispy.ipynb){(How to Write a (Lisp) Interpreter (in Python)) (2026): Tutorial on interpreters.}
   [BASIC interpreter](BASIC.ipynb){BASIC Interpreter (2017): How to write an interpreter for the BASIC programming language}
   [Symbolic algebra and differentiation](Differentiation.ipynb){Symbolic Algebra, Simplification, and Differentiation (2017): A computer algebra system, including symbolic differentiation}
+  [Translating English into propositional logic](PropositionalLogic.ipynb){Translating English into Propositional Logic (2017): Automatically convert informal English sentences into formal Propositional Logic}
   [Snobol: bad grade, good experience](Snobol.ipynb){Snobol: Bad Grade, Good Experience (2017): As a student, did you ever get a bad grade on a programming assignment?}
 - **Classic algorithms:**
   [Traveling salesperson](TSP.ipynb){Traveling Salesperson Problem (2018): Another of the classics}
@@ -196,7 +197,6 @@ Hover over a title to see the full name, year, and a description.
   [Making mazes](Maze.ipynb){Generating and Solving Mazes (2020): Make a maze by generating a random tree superimposed on a grid and solve it}
 - **Software craft:**
   [Docstring fixpoint theory](DocstringFixpoint.ipynb){Docstring Fixpoint Theory (2023): An approach to writing code and docstrings that go together.}
-  [Translating English into propositional logic](PropositionalLogic.ipynb){Translating English into Propositional Logic (2017): Automatically convert informal English sentences into formal Propositional Logic}
   [Selecting names from a menu](Menu.ipynb){Selecting Names from a Menu (2022): Efficiently Selecting Names from a Menu, by typing characters and arrows}
   [Scheduling a pickleball tournament](Pickleball.ipynb){Pickleball Tournament (2018): Scheduling a doubles tournament fairly and efficiently}
 
