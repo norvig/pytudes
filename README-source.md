@@ -91,7 +91,7 @@ Hover over a title to see the full name, year, and a description.
   [2025: solved by AI LLMs](Advent-2025-AI.ipynb){Advent of Code 2025: AI LLM Edition: Using large language coding models to solve AoC puzzles}
   [Utility functions](AdventUtils.ipynb){Advent of Code Utilities (2022): Utility functions for Advent of Code puzzles}
 
-### 🧮 Project Euler (Problems from [projecteuler.net](https://projecteuler.net))
+### ℇ Project Euler (Problems from [projecteuler.net](https://projecteuler.net))
 
 - **Problems #1–100:**
   [by a human](Euler.ipynb){Project Euler #1–100 by a Human (2026): Solutions to the first 100 Project Euler math/programming problems}
@@ -122,7 +122,7 @@ Hover over a title to see the full name, year, and a description.
   [Beal's conjecture revisited](Beal.ipynb){Beal's Conjecture Revisited (2018): A search for counterexamples to Beal's Conjecture}
   [Euler's sum of powers conjecture](Euler's Conjecture.ipynb){Euler's Sum of Powers Conjecture (2018): Solving a 200-year-old puzzle by finding integers that satisfy a5 + b5 + c5 + d5 = e5}
 
-### 🔲 Grid Puzzles and Board Games
+### 🔢 Grid Puzzles and Board Games
 
 - **Sudoku:**
   [in Python](Sudoku.ipynb){Sudoku (2006): Classic fill-in-the-grid puzzle solved in Python}
@@ -137,7 +137,7 @@ Hover over a title to see the full name, year, and a description.
   [Maximum Scoring Scrabble Board](MaxScrabble.ipynb){Finding a board that scores 4,046 points}
 
 
-### 🔤 Word Puzzles
+### 🔠 Word Puzzles
 
 - **Wordle:**
   [Wordle, Evil Wordle, Antiwordle, and Jotto](Jotto.ipynb){Wordle, Evil Wordle, Antiwordle, and Jotto (2020): The word guessing games Wordle, Evil Wordle, Antiwordle, and Jotto}
@@ -160,7 +160,7 @@ Hover over a title to see the full name, year, and a description.
   [Let's code about bike locks](Fred Buns.ipynb){Let's Code About Bike Locks (2015): A tale of a bicycle combination lock that uses letters instead of digits. Inspired by Bike Snob NYC}
   [R y clvr ngh t rd ths?](clvr.ipynb){Did you solve it? R y clvr ngh t rd ths sntnc? (2026): Guess famous phrases from letter shapes. Beginner level.}
 
-### 🗞️ The Riddler and xkcd
+### 🧠 The Riddler and xkcd
 
 - **The Riddler (FiveThirtyEight):**
   [Anigrams](Anigrams.ipynb){Anigrams: Word Chains (2022): Finding the longest chain of anagrams that each add one letter}
