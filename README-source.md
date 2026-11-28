@@ -134,7 +134,7 @@ Hover over a title to see the full name, year, and a description.
   [Can't Stop](Cant-Stop.ipynb){Can't Stop (2018): Optimal play in a dice board game}
   [Mel's Konane board](Konane.ipynb){Mel's Konane Board (2021): Solving the game of Konane (Hawaiian checkers).}
   [Scrabble](Scrabble.ipynb){Scrabble: Refactoring a Crossword Game Program (2017): Refactoring the Scrabble / Word with Friends game from Udacity 212}
-  [Maximum Scoring Scrabble Board](MaxScrabble.ipynb){Finding a board that scores 4,046 points)
+  [Maximum Scoring Scrabble Board](MaxScrabble.ipynb){Finding a board that scores 4,046 points}
 
 
 ### 🔤 Word Puzzles
