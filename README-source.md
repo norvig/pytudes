@@ -72,7 +72,6 @@ Hover over a title to see the full name, year, and a description.
   [Dice baseball](Dice Baseball.ipynb){Dice Baseball (2020): Simulating baseball games}
 - **Simulations:**
   [Economics simulation](Economics.ipynb){Economics Simulation (2018): A simulation of a simple economic game}
-  [Pairing socks](Socks.ipynb){Pairing Socks (2019): What is the probability that you will be able to pair up socks as you randomly pull them out of the dryer?}
   [Cluster sizes in paint by numbers](Paint.ipynb){Counting Cluster Sizes in Paint by Numbers (2024): What is the average cluster size of a random grid of colored squares?}
 
 ### 🎄 Advent of Code (Problems from [adventofcode.com](https://adventofcode.com))
@@ -207,6 +206,7 @@ Hover over a title to see the full name, year, and a description.
   [Bicycling statistics](Bike-Stats.ipynb){Bicycling Statistics (2020): Visualizing statistics about bike routes}
   [Photo focal lengths](PhotoFocalLengths.ipynb){Photo Focal Lengths (2020): Generate charts of what focal lengths were used on a photo trip}
   [Tracking polls: electoral votes](Electoral Votes.ipynb){Tracking Polls: Electoral Votes (2020): How many electoral votes would Trump get if he wins the state where he has positive net approval?}
+  [Pairing socks](Socks.ipynb){Pairing Socks (2019): What is the probability that you will be able to pair up socks as you randomly pull them out of the dryer?}
 - **Emergent patterns:**
   [Conway's Game of Life](Life.ipynb){Conway's Game of Life (2017): The cellular automata zero-player game}
   [Chaos with triangles](Sierpinski.ipynb){Chaos with Triangles (2019): A surprising appearance of the Sierpinski triangle in a random walk}
