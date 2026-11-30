@@ -25,7 +25,8 @@ Hover over a title to see the full name, year, and a description.
 
 ### 🆕 New in 2026
 
-- [Approximating Pi with a Fraction](RationalPi.ipynb){Approximating Pi with a Fraction (2026): Using continued fractions to find fractions (like 22/7) that are close to pi.}
+- [xkcd #173: Optimal Movie Seating](xkcd173.ipynb){xkcd #173: Optimal seating of friends in a row at a movie theater, using Held-Karp dynamic programming algorithm}
+  [Approximating Pi with a Fraction](RationalPi.ipynb){Approximating Pi with a Fraction (2026): Using continued fractions to find fractions (like 22/7) that are close to pi.}
   [Integer Palindromes](palsum.ipynb){Integer Palindromes (2026): Finding all palindromic integers with no zero digit (human vs LLM solutions)}
   [Largest prime factor](Euler3.ipynb){Largest prime factor (2026): For beginner programmers: How to find the largest prime factor of a number. Project Euler #3.}
   [Provably Shortest Portmantout Word](Portmantout-optimal.ipynb){Provably Shortest Portmantout Word (2026): AI found a provably shortest portmantout}
