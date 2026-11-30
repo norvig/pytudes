@@ -181,6 +181,7 @@ Hover over a title to see the full name, year, and a description.
   [Regex golf (#1313)](xkcd1313.ipynb){xkcd 1313: Regex Golf (2015): Find the smallest regular expression; inspired by Randall Munroe}
   [Regex golf, part 2](xkcd1313-part2.ipynb){xkcd 1313: Regex Golf (Part 2: Infinite Problems) (2015): Regex Golf: better, faster, funner (with Stefan Pochmann)}
   [Name dominoes (#1970)](xkcd-Name-Dominoes.ipynb){xkcd 1970: Name Dominoes (2018): Lay out dominoes legally; the dominoes have people names, not numbers}
+  [Move Seating (#173)](xkcd173.ipynb){xkcd 173: Optimal seating of friends in a row at a movie theater, using Held-Karp dynamic programming algorithm}
 
 ### 💻 Computer Science
 
