@@ -1,7 +1,5 @@
-<!-- README-source.md: edit this file; a GitHub Action runs py/make_readme.py to produce README.md.
-     Notebook link syntax:   [Label](Notebook.ipynb){Tooltip shown on hover}
-     Notebook.ipynb is a file in ipynb/. Each becomes a GitHub link plus a Colab icon link.
-     Notebook links on consecutive lines (or on the same line) are joined with " · ". -->
+<!-- README-source.md: edit this file; a GitHub Action runs py/make_readme.py to produce README.md
+     Notebook link syntax:   [Label](Notebook.ipynb){Tooltip shown on hover} -->
 
 <div align="right" style="text-align:right"><i>Peter Norvig
 <br><a href="https://github.com/norvig/pytudes/blob/main/LICENSE">MIT License</a><br>2015-2026</i></div>
@@ -26,16 +24,16 @@ On a desktop, hover over a title to see a more complete description.
 ### 🆕 New in 2026
 
 - [xkcd #173: Optimal Movie Seating](xkcd173.ipynb){xkcd #173: Optimal seating of friends in a row at a movie theater, using Held-Karp dynamic programming algorithm}
-  [Approximating Pi with a Fraction (2026)](RationalPi.ipynb){Approximating Pi with a Fraction (2026): Using continued fractions to find fractions (like 22/7) that are close to pi.}
-  [Integer Palindromes (2026)](palsum.ipynb){Integer Palindromes (2026): Finding all palindromic integers with no zero digit (human vs LLM solutions)}
-  [Largest prime factor (2026)](Euler3.ipynb){Largest prime factor (2026): For beginner programmers: How to find the largest prime factor of a number. Project Euler #3.}
-  [Provably Shortest Portmantout Word (2026)](Portmantout-optimal.ipynb){Provably Shortest Portmantout Word (2026): AI found a provably shortest portmantout}
-  [Truncatable Primes (2026)](TruncatablePrimes.ipynb){Truncatable Primes (2026): Prime numbers where you can remove digits and still get primes.}
+  [Approximating Pi with a Fraction](RationalPi.ipynb){Approximating Pi with a Fraction (2026): Using continued fractions to find fractions (like 22/7) that are close to pi.}
+  [Integer Palindromes](palsum.ipynb){Integer Palindromes (2026): Finding all palindromic integers with no zero digit (human vs LLM solutions)}
+  [Largest prime factor](Euler3.ipynb){Largest prime factor (2026): For beginner programmers: How to find the largest prime factor of a number. Project Euler #3.}
+  [Provably Shortest Portmantout Word](Portmantout-optimal.ipynb){Provably Shortest Portmantout Word (2026): AI found a provably shortest portmantout}
+  [Truncatable Primes](TruncatablePrimes.ipynb){Truncatable Primes (2026): Prime numbers where you can remove digits and still get primes.}
 - **Project Euler:**
-  [by me (2026)](Euler.ipynb){Project Euler #1–100 by a Human (2026): Solutions to the first 100 Project Euler math/programming problems}
-  [by Claude Fable (2026)](Euler-Fable.ipynb){Project Euler #1–100 by Fable LLM (2026): Solutions to Project Euler math/programming problems by Claude Fable LLM}
-  [by Claude Opus (2026)](Euler-Opus.ipynb){Project Euler #1–100 by Opus LLM (2026): Solutions to Project Euler math/programming problems by Claude Opus LLM}
-  [by Kimi (2026)](Euler-Kimi.ipynb){Project Euler #1–100 by Kimi LLM (2026): Solutions to Project Euler math/programming problems by Kimi LLM}
+  [by me](Euler.ipynb){Project Euler #1–100 by a Human (2026): Solutions to the first 100 Project Euler math/programming problems}
+  [by Claude Fable](Euler-Fable.ipynb){Project Euler #1–100 by Fable LLM (2026): Solutions to Project Euler math/programming problems by Claude Fable LLM}
+  [by Claude Opus](Euler-Opus.ipynb){Project Euler #1–100 by Opus LLM (2026): Solutions to Project Euler math/programming problems by Claude Opus LLM}
+  [by Kimi](Euler-Kimi.ipynb){Project Euler #1–100 by Kimi LLM (2026): Solutions to Project Euler math/programming problems by Kimi LLM}
 
 
 
