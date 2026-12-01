@@ -23,7 +23,8 @@ On a desktop, hover over a title to see a more complete description.
 
 ### 🆕 New in 2026
 
-- [xkcd #173: Optimal Movie Seating](xkcd173.ipynb){xkcd #173: Optimal seating of friends in a row at a movie theater, using Held-Karp dynamic programming algorithm}
+- [Advent of Code](Advent-2026.ipynb){Advent of Code 2026: Puzzle site with a coding puzzle for 12 days of Christmas, December 2026}
+  [xkcd #173: Optimal Movie Seating](xkcd173.ipynb){xkcd #173: Optimal seating of friends in a row at a movie theater, using Held-Karp dynamic programming algorithm}
   [Approximating Pi with a Fraction](RationalPi.ipynb){Approximating Pi with a Fraction (2026): Using continued fractions to find fractions (like 22/7) that are close to pi.}
   [Integer Palindromes](palsum.ipynb){Integer Palindromes (2026): Finding all palindromic integers with no zero digit (human vs LLM solutions)}
   [Largest prime factor](Euler3.ipynb){Largest prime factor (2026): For beginner programmers: How to find the largest prime factor of a number. Project Euler #3.}
@@ -85,6 +86,7 @@ On a desktop, hover over a title to see a more complete description.
   [2023](Advent-2023.ipynb){Advent of Code 2023: Puzzle site with a coding puzzle each day of Advent, December 2023}
   [2024](Advent-2024.ipynb){Advent of Code 2024: Puzzle site with a coding puzzle each day of Advent, December 2024}
   [2025](Advent-2025.ipynb){Advent of Code 2025: Puzzle site with a coding puzzle for 12 days of Christmas, December 2025}
+  [2026](Advent-2026.ipynb){Advent of Code 2026: Puzzle site with a coding puzzle for 12 days of Christmas, December 2026}
 - **Extras:**
   [2025: solved by AI LLMs](Advent-2025-AI.ipynb){Advent of Code 2025: AI LLM Edition: Using large language coding models to solve AoC puzzles}
   [Utility functions (2022)](AdventUtils.ipynb){Advent of Code Utilities (2022): Utility functions for Advent of Code puzzles}
