@@ -24,7 +24,7 @@ On a desktop, hover over a title to see a more complete description.
 ### 🆕 New in 2026
 
 - [Advent of Code](Advent-2026.ipynb){Advent of Code 2026: Puzzle site with a coding puzzle for 12 days of Christmas, December 2026}
-  [Strachey's 1966 CPL Checkers Program](Strachey_Checkers_CPL.ipynb){I write an interpreter for CPL and run the code from Strachey's Scientific American} article}
+  [Strachey's 1966 CPL Checkers Program](Strachey_Checkers_CPL.ipynb){I write an interpreter for CPL and run the code from Strachey's Scientific American article}
   [xkcd #173: Optimal Movie Seating](xkcd173.ipynb){xkcd #173: Optimal seating of friends in a row at a movie theater, using Held-Karp dynamic programming algorithm}
   [Approximating Pi with a Fraction](RationalPi.ipynb){Approximating Pi with a Fraction (2026): Using continued fractions to find fractions (like 22/7) that are close to pi.}
   [Integer Palindromes](palsum.ipynb){Integer Palindromes (2026): Finding all palindromic integers with no zero digit (human vs LLM solutions)}
