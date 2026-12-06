@@ -5,7 +5,7 @@ http://oreilly.com/catalog/9780596157111/
 
 Code copyright (c) 2008-2009 by Peter Norvig
 
-You are free to use this code under the MIT licencse: 
+You are free to use this code under the MIT license: 
 http://www.opensource.org/licenses/mit-license.php
 """
 from __future__ import print_function
