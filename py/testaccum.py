@@ -9,7 +9,7 @@ acc_re = re.compile("[[](.+):(.+) for (.+) in (.+)[]]")
 def expand_accumulations(program_text):
     """Replace any accumulation displays in program_text with calls to
     accumulation.  Used to simulate a hypothetical Python interpreter that
-    actually handles accumlation displays. This one is rather poor: it
+    actually handles accumulation displays. This one is rather poor: it
     won't match across lines, it won't match nested accumulation displays,
     and it doesn't handle multiple 'for' clauses; nor 'if' clauses."""
     def _(matchobj):
