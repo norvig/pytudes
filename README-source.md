@@ -24,6 +24,7 @@ On a desktop, hover over a title to see a more complete description.
 ### 🆕 New in 2026
 
 - [Advent of Code](Advent-2026.ipynb){Advent of Code 2026: Puzzle site with a coding puzzle for 12 days of Christmas, December 2026}
+  [Advent of Code AI Edition](Advent-2026-AI.ipynb){Advent of Code 2026 AI Edition: Solutions by Google Gemini Neon 4, December 2026}
   [Strachey's 1966 CPL Checkers Program](Strachey_Checkers_CPL.ipynb){I write an interpreter for CPL and run the code from Strachey's Scientific American article}
   [xkcd #173: Optimal Movie Seating](xkcd173.ipynb){xkcd #173: Optimal seating of friends in a row at a movie theater, using Held-Karp dynamic programming algorithm}
   [Approximating Pi with a Fraction](RationalPi.ipynb){Approximating Pi with a Fraction (2026): Using continued fractions to find fractions (like 22/7) that are close to pi.}
@@ -89,8 +90,9 @@ On a desktop, hover over a title to see a more complete description.
   [2025](Advent-2025.ipynb){Advent of Code 2025: Puzzle site with a coding puzzle for 12 days of Christmas, December 2025}
   [2026](Advent-2026.ipynb){Advent of Code 2026: Puzzle site with a coding puzzle for 12 days of Christmas, December 2026}
 - **Extras:**
-  [2025: solved by AI LLMs](Advent-2025-AI.ipynb){Advent of Code 2025: AI LLM Edition: Using large language coding models to solve AoC puzzles}
-  [Utility functions (2022)](AdventUtils.ipynb){Advent of Code Utilities (2022): Utility functions for Advent of Code puzzles}
+  [2025: solved by AI LLMs](Advent-2025-AI.ipynb){Advent of Code 2025 AI LLM Edition: Using large language coding models to solve AoC puzzles}
+  [2026: SOlved by AI LLM](Advent-2026-AI.ipynb){Advent of Code 2026 AI Edition: Solutions by Google Gemini Neon 4, December 2026}
+  [Utility functions (2022)](AdventUtils.ipynb){Advent of Code Utilities (2022–2026): Utility functions for Advent of Code puzzles}
 
 ### 🌉 Project Euler (Problems from [projecteuler.net](https://projecteuler.net))
 
