@@ -90,8 +90,8 @@ On a desktop, hover over a title to see a more complete description.
   [2025](Advent-2025.ipynb){Advent of Code 2025: Puzzle site with a coding puzzle for 12 days of Christmas, December 2025}
   [2026](Advent-2026.ipynb){Advent of Code 2026: Puzzle site with a coding puzzle for 12 days of Christmas, December 2026}
 - **Extras:**
-  [2025: solved by AI LLMs](Advent-2025-AI.ipynb){Advent of Code 2025 AI LLM Edition: Using large language coding models to solve AoC puzzles}
-  [2026: SOlved by AI LLM](Advent-2026-AI.ipynb){Advent of Code 2026 AI Edition: Solutions by Google Gemini Neon 4, December 2026}
+  [AI Edition (2025)](Advent-2025-AI.ipynb){Advent of Code 2025 AI LLM Edition: Using large language coding models to solve AoC puzzles, December 2025}
+  [AI Edition (2026)](Advent-2026-AI.ipynb){Advent of Code 2026 AI Edition: Solutions by Google Gemini Neon 4, December 2026}
   [Utility functions (2022)](AdventUtils.ipynb){Advent of Code Utilities (2022–2026): Utility functions for Advent of Code puzzles}
 
 ### 🌉 Project Euler (Problems from [projecteuler.net](https://projecteuler.net))
