@@ -24,7 +24,7 @@ On a desktop, hover over a title to see a more complete description.
 ### 🆕 New in 2026
 
 - **Advent of Code**:
-  [Overview](Advent-Summary.md){Advent of Code: Introduction and overview, December 2026}
+  [Overview](Advent-Summary.md)
   [2026](Advent-2026.ipynb){Advent of Code 2026: Puzzle site with a coding puzzle for 12 days of Christmas, December 2026}
   [2026 AI](Advent-2026-AI.ipynb){Advent of Code 2026 AI Edition: Solutions by Google Gemini Neon 4, December 2026}
 - **Project Euler:**
