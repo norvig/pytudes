@@ -23,8 +23,16 @@ On a desktop, hover over a title to see a more complete description.
 
 ### 🆕 New in 2026
 
-- [Advent of Code](Advent-2026.ipynb){Advent of Code 2026: Puzzle site with a coding puzzle for 12 days of Christmas, December 2026}
-  [Advent of Code AI Edition](Advent-2026-AI.ipynb){Advent of Code 2026 AI Edition: Solutions by Google Gemini Neon 4, December 2026}
+- **Advent of Code**:
+  [Overview](Advent-Summary.md){Advent of Code: Introduction and overview, December 2026}
+  [2026](Advent-2026.ipynb){Advent of Code 2026: Puzzle site with a coding puzzle for 12 days of Christmas, December 2026}
+  [2026 AI](Advent-2026-AI.ipynb){Advent of Code 2026 AI Edition: Solutions by Google Gemini Neon 4, December 2026}
+- **Project Euler:**
+  [by me](Euler.ipynb){Project Euler #1–100 by a Human (2026): Solutions to the first 100 Project Euler math/programming problems}
+  [by Claude Fable](Euler-Fable.ipynb){Project Euler #1–100 by Fable LLM (2026): Solutions to Project Euler math/programming problems by Claude Fable LLM}
+  [by Claude Opus](Euler-Opus.ipynb){Project Euler #1–100 by Opus LLM (2026): Solutions to Project Euler math/programming problems by Claude Opus LLM}
+  [by Kimi](Euler-Kimi.ipynb){Project Euler #1–100 by Kimi LLM (2026): Solutions to Project Euler math/programming problems by Kimi LLM}
+- **Other**:**
   [Strachey's 1966 CPL Checkers Program](Strachey_Checkers_CPL.ipynb){I write an interpreter for CPL and run the code from Strachey's Scientific American article}
   [xkcd #173: Optimal Movie Seating](xkcd173.ipynb){xkcd #173: Optimal seating of friends in a row at a movie theater, using Held-Karp dynamic programming algorithm}
   [Approximating Pi with a Fraction](RationalPi.ipynb){Approximating Pi with a Fraction (2026): Using continued fractions to find fractions (like 22/7) that are close to pi.}
@@ -32,11 +40,7 @@ On a desktop, hover over a title to see a more complete description.
   [Largest prime factor](Euler3.ipynb){Largest prime factor (2026): For beginner programmers: How to find the largest prime factor of a number. Project Euler #3.}
   [Provably Shortest Portmantout Word](Portmantout-optimal.ipynb){Provably Shortest Portmantout Word (2026): AI found a provably shortest portmantout}
   [Truncatable Primes](TruncatablePrimes.ipynb){Truncatable Primes (2026): Prime numbers where you can remove digits and still get primes.}
-- **Project Euler:**
-  [by me](Euler.ipynb){Project Euler #1–100 by a Human (2026): Solutions to the first 100 Project Euler math/programming problems}
-  [by Claude Fable](Euler-Fable.ipynb){Project Euler #1–100 by Fable LLM (2026): Solutions to Project Euler math/programming problems by Claude Fable LLM}
-  [by Claude Opus](Euler-Opus.ipynb){Project Euler #1–100 by Opus LLM (2026): Solutions to Project Euler math/programming problems by Claude Opus LLM}
-  [by Kimi](Euler-Kimi.ipynb){Project Euler #1–100 by Kimi LLM (2026): Solutions to Project Euler math/programming problems by Kimi LLM}
+
 
 
 
