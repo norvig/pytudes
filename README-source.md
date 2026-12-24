@@ -78,7 +78,8 @@ On a desktop, hover over a title to see a more complete description.
 
 ### 🎄 Advent of Code (Problems from [adventofcode.com](https://adventofcode.com))
 
-- **By year:**
+- **My code, by year:**
+  [Overview](Advent-Summary.md){Advent of Code: Introduction and overview, December 2026}
   [2016](Advent-2016.ipynb){Advent of Code 2016: Puzzle site with a coding puzzle each day of Advent, December 2016}
   [2017](Advent-2017.ipynb){Advent of Code 2017: Puzzle site with a coding puzzle each day of Advent, December 2017}
   [2018](Advent-2018.ipynb){Advent of Code 2018: Puzzle site with a coding puzzle each day of Advent, December 2018}
@@ -89,10 +90,12 @@ On a desktop, hover over a title to see a more complete description.
   [2024](Advent-2024.ipynb){Advent of Code 2024: Puzzle site with a coding puzzle each day of Advent, December 2024}
   [2025](Advent-2025.ipynb){Advent of Code 2025: Puzzle site with a coding puzzle for 12 days of Christmas, December 2025}
   [2026](Advent-2026.ipynb){Advent of Code 2026: Puzzle site with a coding puzzle for 12 days of Christmas, December 2026}
-- **Extras:**
-  [AI Edition (2025)](Advent-2025-AI.ipynb){Advent of Code 2025 AI LLM Edition: Using large language coding models to solve AoC puzzles, December 2025}
-  [AI Edition (2026)](Advent-2026-AI.ipynb){Advent of Code 2026 AI Edition: Solutions by Google Gemini Neon 4, December 2026}
-  [Utility functions (2022)](AdventUtils.ipynb){Advent of Code Utilities (2022–2026): Utility functions for Advent of Code puzzles}
+  [Utility functions](AdventUtils.ipynb){Advent of Code Utilities (2018–2026): Utility functions for Advent of Code puzzles}
+- **AI editions, by year:**
+- [AI 2024](Advent-2024-AI.ipynb){Advent of Code 2024 AI LLM Edition: Using large language coding models to solve AoC puzzles, December 2025}
+  [AI 2025](Advent-2025-AI.ipynb){Advent of Code 2025 AI LLM Edition: Using large language coding models to solve AoC puzzles, December 2025}
+  [AI 2026](Advent-2026-AI.ipynb){Advent of Code 2026 AI Edition: Solutions by Google Gemini Neon 4, December 2026}
+  
 
 ### 🌉 Project Euler (Problems from [projecteuler.net](https://projecteuler.net))
 
