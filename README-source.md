@@ -18,7 +18,7 @@ To continue the musical analogy, some people think of programming like [Spotify]
 
 Click a title to see a notebook on GitHub, or click the
 <img src="https://colab.research.google.com/img/colab_favicon_256px.png" height="14" alt="[colab]"> icon next to it to run it in [**Colab**](https://colab.research.google.com)<img src="https://colab.research.google.com/img/colab_favicon_256px.png" height="14" alt="[colab]">.
-On a desktop, hover over a title to see a more complete description.
+With a mouse, hover over a title to see a fuller description.
 
 ### 🆕 New in 2026
 
