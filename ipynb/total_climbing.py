@@ -34,7 +34,8 @@ LANDMARKS = {  # height in feet; the heights of satellites are approximate, beca
     "Mt. Tamalpais": 2571, "Mt. Hamilton": 4265, "Half Dome": 8839, "Mt. Whitney": 14505,
     "Kilimanjaro": 19341, "Mt. Everest": EVEREST, "Jet airliner": 35000,
     "Eustace's balloon jump": 135889, "Edge of space": 62 * MILE, "Space Station": 250 * MILE,
-    "Hubble Telescope": 310 * MILE, "Weather satellites": 512 * MILE}
+    "Hubble Telescope": 310 * MILE, "NOAA Weather satellites": 512 * MILE,
+    "Qianfan Thousand Sails": 650 * MILE, "Inner Van Allen Belt": 900 * MILE}
 
 MOUNTAINS = {  # where to draw it, and its color; tallest (farthest back) first
     "Mt. Everest": (760, "#5d6f8c"), "Kilimanjaro": (610, "#66799a"), "Mt. Whitney": (470, "#6f84a6"),
@@ -44,7 +45,7 @@ MOUNTAIN = [(-1, 0), (-.62, .36), (-.45, .42), (-.2, .8), (0, 1), (.16, .83), (.
 SNOW = [(-.2, .8), (0, 1), (.16, .83), (.08, .78), (.02, .84), (-.07, .75), (-.12, .81)]
 
 SKY = {0: "#8ec9f0", 5: "#5fa8e0", 12: "#2f6fb8", 25: "#143a75", 45: "#0a1c40", 70: "#050b1c", 5000: "#03060f"}  # by miles up
-GOLD, ORANGE, SKIN, ROAD, OUTLINE, GRASS, PALE = "#ffd34d", "#f47230", "#ffd9b8", "#3a4150", "#1b2533", "#2f5d3a", "#d5e2f2"
+GOLD, ORANGE, SKIN, ROAD, OUTLINE, GRASS, PALE, YELLOW = "#ffd34d", "#f47230", "#ffd9b8", "#3a4150", "#1b2533", "#2f5d3a", "#d5e2f2", "#E4FD03"
 
 WIDTH, HEIGHT = 1000, 900      # of the drawing
 SIZE = (720, 648)              # of the finished pictures
@@ -106,7 +107,7 @@ def draw_cyclist(ax, x, y, size=42, angle=14):
                 [(.55, .38), (.38, .95), (.36, 1.12), (.5, 1.12)]):
         ax.plot(*place(*bar).T, color="white", lw=2.4, solid_capstyle="round", zorder=9, path_effects=edge)
     for limb in ([(-.22, 1.05), (.18, 1.62)], [(.18, 1.58), (.28, 1.25), (.46, 1.14)], [(-.22, 1.05), (.12, .78), (0, .32)]):
-        ax.plot(*place(*limb).T, color=ORANGE, lw=4, solid_capstyle="round", solid_joinstyle="round", zorder=9.5)
+        ax.plot(*place(*limb).T, color=YELLOW, lw=4, solid_capstyle="round", solid_joinstyle="round", zorder=9.5)
     ax.add_patch(Circle(place((.34, 1.86))[0], .17 * size, fc=SKIN, ec="none", zorder=9))
 
 
