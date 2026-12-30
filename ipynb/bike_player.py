@@ -1,8 +1,8 @@
 """Write bike_player.html: a page to play, stop, step through, and reverse my bike animations.
 
-explorer_tiles.py and wandrer_achievements.py call `update_player` each time they run. The page
-is a single file, with the pictures inside it, so it can be opened directly or put on any site.
-Link to one animation with bike_player.html#tiles or bike_player.html#achievements.
+explorer_tiles.py, wandrer_achievements.py, and total_climbing.py call `update_player` each time they
+run. The page is a single file, with the pictures inside it, so it can be opened directly or put on any
+site. Link to one animation with bike_player.html#tiles, #achievements, or #climbing.
 """
 
 import base64
@@ -15,14 +15,14 @@ import numpy as np
 from PIL import Image
 
 PLAYER = Path(__file__).resolve().parent / "bike_player.html"
-TITLES = {"tiles": "Explorer tiles", "achievements": "Wandrer achievements"}
+TITLES = {"tiles": "Explorer tiles", "achievements": "Wandrer achievements", "climbing": "Total climbing"}
 KEY_EVERY = 12  # one complete picture in this many; the rest have only the changes since the last one
 
 
-def encode(image):
-    """An image as the text of a lossless WebP file."""
+def encode(image, lossy=False):
+    """An image as the text of a WebP file."""
     file = io.BytesIO()
-    image.save(file, "WEBP", lossless=True, quality=60)
+    image.save(file, "WEBP", lossless=not lossy, quality=60)
     return base64.b64encode(file.getvalue()).decode("ascii")
 
 
@@ -33,15 +33,18 @@ def changes(before, after):
     return Image.fromarray(np.dstack([b * changed[..., None], changed * np.uint8(255)]).astype("uint8"), "RGBA")
 
 
-def update_player(name, frames, labels, frame_ms, path=PLAYER):
-    """Put one animation into the page, leaving the other one as it was."""
+def update_player(name, frames, labels, frame_ms, path=PLAYER, lossy=False):
+    """Put one animation into the page, leaving the others as they were. `frame_ms` is one number, or
+    a list with one for each frame. Use `lossy` if most of the picture changes in every frame: then
+    each picture is complete, but slightly less sharp."""
     assert name in TITLES and len(frames) == len(labels)
     old = path.read_text(encoding="utf-8") if path.exists() else ""
     data = dict(re.findall(r'<script type="application/json" id="data-(\w+)">(.*?)</script>', old))
-    pictures = [encode(f.convert("RGB") if i % KEY_EVERY == 0 else changes(frames[i - 1], f))
+    every = 1 if lossy else KEY_EVERY
+    pictures = [encode(f.convert("RGB") if i % every == 0 else changes(frames[i - 1], f), lossy)
                 for i, f in enumerate(frames)]
     data[name] = json.dumps({"title": TITLES[name], "width": frames[0].width, "height": frames[0].height,
-                             "ms": frame_ms, "every": KEY_EVERY, "labels": labels, "pictures": pictures})
+                             "ms": frame_ms, "every": every, "labels": labels, "pictures": pictures})
     blocks = "\n".join(f'<script type="application/json" id="data-{n}">{data[n]}</script>'
                        for n in TITLES if n in data)
     path.write_text(PAGE.replace("<!--DATA-->", blocks), encoding="utf-8")
@@ -84,17 +87,17 @@ PAGE = """<!DOCTYPE html>
     <output id="label" for="slider"></output>
   </div>
   <div class="row">
-    <button id="first" title="First month (Home)" aria-label="First month"><svg viewBox="0 0 20 20"><path d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button>
+    <button id="first" title="First picture (Home)" aria-label="First picture"><svg viewBox="0 0 20 20"><path d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button>
     <button id="reverse" title="Play in reverse (R)" aria-label="Play in reverse" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M16 3v14L4 10z"/></svg></button>
-    <button id="back" title="Back one month (left arrow)" aria-label="Back one month"><svg viewBox="0 0 20 20"><path d="M12 3v14L3 10zM14 3h3v14h-3z"/></svg></button>
+    <button id="back" title="Back one step (left arrow)" aria-label="Back one step"><svg viewBox="0 0 20 20"><path d="M12 3v14L3 10zM14 3h3v14h-3z"/></svg></button>
     <button id="stop" title="Stop (space)" aria-label="Stop"><svg viewBox="0 0 20 20"><path d="M4 4h12v12H4z"/></svg></button>
-    <button id="next" title="Forward one month (right arrow)" aria-label="Forward one month"><svg viewBox="0 0 20 20"><path d="M8 3v14l9-7zM3 3h3v14H3z"/></svg></button>
+    <button id="next" title="Forward one step (right arrow)" aria-label="Forward one step"><svg viewBox="0 0 20 20"><path d="M8 3v14l9-7zM3 3h3v14H3z"/></svg></button>
     <button id="play" title="Play (space)" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M4 3v14l12-7z"/></svg></button>
-    <button id="last" title="Last month (End)" aria-label="Last month"><svg viewBox="0 0 20 20"><path d="M14 3h3v14h-3zM3 3v14l10-7z"/></svg></button>
+    <button id="last" title="Last picture (End)" aria-label="Last picture"><svg viewBox="0 0 20 20"><path d="M14 3h3v14h-3zM3 3v14l10-7z"/></svg></button>
     <label>Speed <select id="speed"><option value=".25">¼×</option><option value=".5">½×</option>
       <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
   </div>
-  <p>Space plays or stops. Left and right arrows step one month. R plays in reverse. Home and End jump to the ends.</p>
+  <p>Space plays or stops. Left and right arrows go one step. R plays in reverse. Home and End jump to the ends.</p>
   <noscript><p>This player needs JavaScript.</p></noscript>
 </main>
 <!--DATA-->
@@ -164,7 +167,7 @@ function run(way) {
   mark();
   wait();
 }
-function wait() { timer = setTimeout(tick, show.ms / $("speed").value); }
+function wait() { timer = setTimeout(tick, (show.ms[show.at] ?? show.ms) / $("speed").value); }
 function tick() {
   go(show.at + direction);
   if (show.at === 0 || show.at === show.images.length - 1) stop(); else wait();
