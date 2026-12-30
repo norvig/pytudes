@@ -16,6 +16,7 @@ from PIL import Image
 
 PLAYER = Path(__file__).resolve().parent / "bike_player.html"
 TITLES = {"tiles": "Explorer tiles", "achievements": "Wandrer achievements", "climbing": "Total climbing"}
+NOTEBOOK = "https://github.com/norvig/pytudes/blob/main/ipynb/Bike-Stats.ipynb"  # the page links back to it
 KEY_EVERY = 12  # one complete picture in this many; the rest have only the changes since the last one
 
 
@@ -47,7 +48,7 @@ def update_player(name, frames, labels, frame_ms, path=PLAYER, lossy=False):
                              "ms": frame_ms, "every": every, "labels": labels, "pictures": pictures})
     blocks = "\n".join(f'<script type="application/json" id="data-{n}">{data[n]}</script>'
                        for n in TITLES if n in data)
-    path.write_text(PAGE.replace("<!--DATA-->", blocks), encoding="utf-8")
+    path.write_text(PAGE.replace("NOTEBOOK", NOTEBOOK).replace("<!--DATA-->", blocks), encoding="utf-8")
     print(f"{path.name}: updated {TITLES[name].lower()}, {len(frames)} pictures")
 
 
@@ -75,12 +76,13 @@ PAGE = """<!DOCTYPE html>
   #label { min-width: 9.5em; text-align: right; font-variant-numeric: tabular-nums; }
   canvas { display: block; margin: auto; max-width: 100%; max-height: calc(100vh - 215px); min-height: 300px;
            object-fit: contain; background: #fff; border: 1px solid var(--line); }
+  a { color: inherit; margin-right: 8px; }
   p { color: var(--quiet); font-size: 14px; text-align: center; margin: 8px 0; }
 </style>
 </head>
 <body>
 <main>
-  <div class="row" id="choices" role="group" aria-label="Animation"></div>
+  <div class="row" id="choices" role="group" aria-label="Animation"><a href="NOTEBOOK">← Bike Stats notebook</a></div>
   <canvas id="picture" role="img"></canvas>
   <div class="row">
     <input type="range" id="slider" min="0" value="0" aria-label="Month">
