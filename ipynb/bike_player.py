@@ -17,6 +17,7 @@ from PIL import Image
 PLAYER = Path(__file__).resolve().parent / "bike_player.html"
 TITLES = {"tiles": "Explorer tiles", "achievements": "Wandrer achievements", "climbing": "Total climbing"}
 NOTEBOOK = "https://github.com/norvig/pytudes/blob/main/ipynb/Bike-Stats.ipynb"  # the page links back to it
+PHOTOS = {"climbing": ("climbs_to_space.jpg", "Parody front page of The Onion: Man Climbs to Space")}  # shown below the player
 KEY_EVERY = 12  # one complete picture in this many; the rest have only the changes since the last one
 
 
@@ -34,6 +35,14 @@ def changes(before, after):
     return Image.fromarray(np.dstack([b * changed[..., None], changed * np.uint8(255)]).astype("uint8"), "RGBA")
 
 
+def photo_tags():
+    """The HTML for the PHOTOS, which are in the same folder as the page."""
+    return "\n".join(
+        f'  <img class="photo" id="photo-{name}" hidden alt="{alt}" src="data:image/jpeg;base64,'
+        f'{base64.b64encode((PLAYER.parent / file).read_bytes()).decode("ascii")}">'
+        for name, (file, alt) in PHOTOS.items())
+
+
 def update_player(name, frames, labels, frame_ms, path=PLAYER, lossy=False):
     """Put one animation into the page, leaving the others as they were. `frame_ms` is one number, or
     a list with one for each frame. Use `lossy` if most of the picture changes in every frame: then
@@ -48,7 +57,8 @@ def update_player(name, frames, labels, frame_ms, path=PLAYER, lossy=False):
                              "ms": frame_ms, "every": every, "labels": labels, "pictures": pictures})
     blocks = "\n".join(f'<script type="application/json" id="data-{n}">{data[n]}</script>'
                        for n in TITLES if n in data)
-    path.write_text(PAGE.replace("NOTEBOOK", NOTEBOOK).replace("<!--DATA-->", blocks), encoding="utf-8")
+    path.write_text(PAGE.replace("NOTEBOOK", NOTEBOOK).replace("<!--PHOTOS-->", photo_tags())
+                    .replace("<!--DATA-->", blocks), encoding="utf-8")
     print(f"{path.name}: updated {TITLES[name].lower()}, {len(frames)} pictures")
 
 
@@ -76,6 +86,8 @@ PAGE = """<!DOCTYPE html>
   #label { min-width: 9.5em; text-align: right; font-variant-numeric: tabular-nums; }
   canvas { display: block; margin: auto; max-width: 100%; max-height: calc(100vh - 215px); min-height: 300px;
            object-fit: contain; background: #fff; border: 1px solid var(--line); }
+  .photo { display: block; margin: 24px auto; max-width: 100%; height: auto; border: 1px solid var(--line); }
+  .photo[hidden] { display: none; }
   a { color: inherit; margin-right: 8px; }
   p { color: var(--quiet); font-size: 14px; text-align: center; margin: 8px 0; }
 </style>
@@ -100,6 +112,7 @@ PAGE = """<!DOCTYPE html>
       <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
   </div>
   <p>Space plays or stops. Left and right arrows go one step. R plays in reverse. Home and End jump to the ends.</p>
+<!--PHOTOS-->
   <noscript><p>This player needs JavaScript.</p></noscript>
 </main>
 <!--DATA-->
@@ -137,6 +150,7 @@ async function choose(name) {
   stop();
   show = s;
   for (const n in shows) $("choose-" + n).setAttribute("aria-pressed", n === name);
+  for (const photo of document.querySelectorAll(".photo")) photo.hidden = photo.id !== "photo-" + name;
   $("label").textContent = "Loading…";
   try { await load(s); } catch { $("label").textContent = "Could not load"; return; }
   if (show !== s) return;            // another one was chosen while this one loaded
