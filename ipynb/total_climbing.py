@@ -45,6 +45,16 @@ MOUNTAIN = [(-1, 0), (-.62, .36), (-.45, .42), (-.2, .8), (0, 1), (.16, .83), (.
 SNOW = [(-.2, .8), (0, 1), (.16, .83), (.08, .78), (.02, .84), (-.07, .75), (-.12, .81)]
 
 SKY = {0: "#8ec9f0", 5: "#5fa8e0", 12: "#2f6fb8", 25: "#143a75", 45: "#0a1c40", 70: "#050b1c", 5000: "#03060f"}  # by miles up
+# Real stars: right ascension in hours, declination in degrees, and magnitude (lower is brighter)
+NORTHERN_STARS = [
+    (11.062, 61.75, 1.8), (11.031, 56.38, 2.4), (11.897, 53.69, 2.4), (12.257, 57.03, 3.3),   # Big Dipper: bowl
+    (12.900, 55.96, 1.8), (13.399, 54.93, 2.2), (13.792, 49.31, 1.9),                         # Big Dipper: handle
+    (2.530, 89.26, 2.0),                                                                      # North Star
+    (0.153, 59.15, 2.3), (0.675, 56.54, 2.2), (0.945, 60.72, 2.2), (1.430, 60.24, 2.7), (1.907, 63.67, 3.4)]  # Cassiopeia
+ORION = [
+    (5.919, 7.41, 0.5), (5.419, 6.35, 1.6), (5.533, -0.30, 2.2), (5.604, -1.20, 1.7), (5.679, -1.94, 1.8),    # shoulders, belt
+    (5.796, -9.67, 2.1), (5.242, -8.20, 0.1), (5.585, 9.93, 3.4)]                                             # feet, head
+
 GOLD, ORANGE, SKIN, ROAD, OUTLINE, GRASS, PALE, YELLOW = "#ffd34d", "#f47230", "#39FF14", "#3a4150", "#1b2533", "#2f5d3a", "#d5e2f2", "#E4FD03"
 
 WIDTH, HEIGHT = 1000, 900      # of the drawing
@@ -111,16 +121,28 @@ def draw_cyclist(ax, x, y, size=42, angle=14):
     ax.add_patch(Circle(place((.34, 1.86))[0], .17 * size, fc=SKIN, ec="none", zorder=9))
 
 
+def constellations():
+    """The (x, y, magnitude) of each real star in the picture. The northern ones are in their true places
+    around the North Star; Orion, which is really far to the south, is moved to the lower right."""
+    for hours, degrees, magnitude in NORTHERN_STARS:
+        angle, distance = np.radians(27 - 15 * hours), 6.6 * (90 - degrees)
+        yield 585 + distance * np.cos(angle), 727 + distance * np.sin(angle), magnitude
+    for hours, degrees, magnitude in ORION:
+        yield 850 - 9.5 * 15 * (hours - 5.6), 300 + 9.5 * degrees, magnitude # East is on the left, looking up
+
+
 def draw_sky(ax, miles):
     """Blue at the bottom, black at the top, with stars where it is dark. `miles` is the altitude of each row."""
     colors = np.array([to_rgb(c) for c in SKY.values()])
     rows = np.stack([np.interp(miles, list(SKY), colors[:, i]) for i in range(3)], axis=-1)
     ax.imshow(rows[:, None, :], extent=(0, WIDTH, 0, HEIGHT), origin="lower", aspect="auto", zorder=0)
+    def darkness(y): return np.clip((np.interp(y, np.arange(HEIGHT), miles) - 35) / 60, 0, 1)
     random = np.random.default_rng(3)
     x, y = random.uniform(0, WIDTH, 420), random.uniform(GROUND, HEIGHT, 420)
-    dark = np.clip((np.interp(y, np.arange(HEIGHT), miles) - 35) / 60, 0, 1)
-    sizes, bright = random.uniform(.5, 7, 420), random.uniform(.3, .95, 420)
-    ax.scatter(x, y, s=sizes, c=[(1, 1, 1, a) for a in dark * bright], lw=0, zorder=1)
+    sizes, bright = random.uniform(.5, 4, 420), random.uniform(.2, .7, 420)
+    ax.scatter(x, y, s=sizes, c=[(1, 1, 1, a) for a in darkness(y) * bright], lw=0, zorder=1)
+    x, y, magnitude = np.array(list(constellations())).T
+    ax.scatter(x, y, s=42 - 8 * magnitude, c=[(1, 1, 1, a) for a in darkness(y)], lw=0, zorder=1.1)
 
 
 def draw_mountains(ax, top):
