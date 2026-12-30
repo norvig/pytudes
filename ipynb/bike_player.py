@@ -114,7 +114,7 @@ let timer = 0;
 
 for (const block of document.querySelectorAll('script[id^="data-"]')) {
   const name = block.id.slice(5), data = JSON.parse(block.textContent);
-  shows[name] = {name, ...data, at: data.labels.length - 1, loaded: null};
+  shows[name] = {name, ...data, at: 0, loaded: null};
   const button = document.createElement("button");
   button.textContent = data.title;
   button.id = "choose-" + name;
@@ -144,6 +144,7 @@ async function choose(name) {
   s.drawn = -1;
   $("slider").max = s.images.length - 1;
   go(s.at);
+  run(1);                            // play from the start, or from where this one was left
 }
 
 function go(i) {                     // show picture i, starting from the nearest complete one if need be
