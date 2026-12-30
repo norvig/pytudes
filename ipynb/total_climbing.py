@@ -55,11 +55,12 @@ ORION = [
     (5.919, 7.41, 0.5), (5.419, 6.35, 1.6), (5.533, -0.30, 2.2), (5.604, -1.20, 1.7), (5.679, -1.94, 1.8),    # shoulders, belt
     (5.796, -9.67, 2.1), (5.242, -8.20, 0.1), (5.585, 9.93, 3.4)]                                             # feet, head
 
-GOLD, ORANGE, SKIN, ROAD, OUTLINE, GRASS, PALE, YELLOW = "#ffd34d", "#f47230", "#39FF14", "#3a4150", "#1b2533", "#2f5d3a", "#d5e2f2", "#E4FD03"
+GOLD, ORANGE, ROAD, OUTLINE, GRASS, PALE, YELLOW = "#ffd34d", "#f47230", "#3a4150", "#1b2533", "#2f5d3a", "#d5e2f2", "#E4FD03"
 
 WIDTH, HEIGHT = 1000, 900      # of the drawing
 SIZE = (720, 648)              # of the finished pictures
 GROUND = 46                    # height of the grass
+MIN_YEARS = 2.9                # width of the x axis at first, so I am halfway across in June 2013
 SMALL_STEPS_UNTIL = dt.date(2013, 8, 1)
 COLORS = 120                   # in each picture of the GIF; more makes a smoother sky, but a bigger file
 STEP_MS, MONTH_MS, LANDMARK_MS, LAST_MS = 170, 120, 1300, 5000
@@ -91,8 +92,11 @@ def plan_frames(times, totals):
     early = times < year_number(SMALL_STEPS_UNTIL)
     for t1, feet1 in zip(times[early], totals[early]):
         t0, feet0 = frames[-1]
-        steps = max(1, int(np.ceil(max(np.log(feet1 / feet0) / .075, (t1 - t0) * 12)))) if feet1 > feet0 else 1
-        frames += [(t0 + (t1 - t0) * k / steps, feet0 + (feet1 - feet0) * k / steps) for k in range(1, steps + 1)]
+        if t1 > t0: # Stay level until the next ride, with a frame for each month
+            steps = int((t1 - t0) * 12)
+            frames += [(t0 + (t1 - t0) * k / (steps + 1), feet0) for k in range(1, steps + 1)]
+        steps = max(1, int(np.ceil(np.log(feet1 / feet0) / .075)))
+        frames += [(t1, feet0 + (feet1 - feet0) * k / steps) for k in range(1, steps + 1)] # Then climb
     small_steps = len(frames)
     year, month = SMALL_STEPS_UNTIL.year, SMALL_STEPS_UNTIL.month
     while frames[-1][0] < times[-1]:
@@ -118,7 +122,7 @@ def draw_cyclist(ax, x, y, size=42, angle=14):
         ax.plot(*place(*bar).T, color="white", lw=2.4, solid_capstyle="round", zorder=9, path_effects=edge)
     for limb in ([(-.22, 1.05), (.18, 1.62)], [(.18, 1.58), (.28, 1.25), (.46, 1.14)], [(-.22, 1.05), (.12, .78), (0, .32)]):
         ax.plot(*place(*limb).T, color=YELLOW, lw=4, solid_capstyle="round", solid_joinstyle="round", zorder=9.5)
-    ax.add_patch(Circle(place((.34, 1.86))[0], .17 * size, fc=SKIN, ec="none", zorder=9))
+    ax.add_patch(Circle(place((.34, 1.86))[0], .17 * size, fc=YELLOW, ec="none", zorder=9))
 
 
 def constellations():
@@ -189,7 +193,8 @@ def draw_frame(times, totals, frame):
     now, feet, before = frame
     top = max(feet * 1.27, 5200)
     def Y(height): return GROUND + np.asarray(height) / top * (HEIGHT - GROUND - 40)
-    def X(time): return 275 + (np.asarray(time) - times[0]) / max(now - times[0], .012) * (WIDTH - 390)
+    years = max(now - times[0], MIN_YEARS) # The width of the x axis; it stretches once I get to the right side
+    def X(time): return 275 + (np.asarray(time) - times[0]) / years * (WIDTH - 390)
     fig = plt.figure(figsize=(WIDTH / 100, HEIGHT / 100), dpi=100)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.axis("off")
@@ -199,14 +204,15 @@ def draw_frame(times, totals, frame):
     ax.add_patch(Rectangle((0, 0), WIDTH, GROUND, fc=GRASS, zorder=4))
     draw_landmarks(ax, times, totals, feet, before, top, Y)
 
-    # The road
+    # The road: level until the day of each ride, then up
     past = (times < now - 1e-9) & (totals <= feet)
-    x, y = X([times[0], *times[past], now]), Y([0, *totals[past], feet])
+    x = X(np.repeat([*times[past], now], 2))
+    y = Y([0, *np.repeat(totals[past], 2), feet])
     ax.plot(x, y, color=ROAD, lw=11, solid_capstyle="round", zorder=6)
     ax.plot(x, y, color=GOLD, lw=1.6, ls=(0, (6, 5)), zorder=6.1)
     draw_cyclist(ax, x[-1] + 22, y[-1] + 5)
-    for year in range(int(times[0]) + 1, int(now) + 1):
-        ax.text(X(year), GROUND / 2, str(year) if now - times[0] < 8 else f"'{year % 100}", 
+    for year in range(int(times[0]), int(times[0] + years) + 1): # Each label is at January 1, or my first ride
+        ax.text(X(max(year, times[0])), GROUND / 2, str(year) if years < 8 else f"'{year % 100}", 
                 color="white", size=11, ha="center", va="center", zorder=7)
 
     # The counters
@@ -225,7 +231,7 @@ def draw_frame(times, totals, frame):
 
 def limit_colors(picture):
     """Use few colors, as a GIF must, but always include the ones that matter in small areas."""
-    keep = [round(255 * v) for c in (YELLOW, GOLD, "white", SKIN, ROAD, OUTLINE, GRASS, "#c8a94a") for v in to_rgb(c)]
+    keep = [round(255 * v) for c in (YELLOW, GOLD, "white", ROAD, OUTLINE, GRASS, "#e3bf4d", "#c8a94a", "#a18d4e", "#746b4f") for v in to_rgb(c)]
     palette = Image.new("P", (1, 1))
     palette.putpalette((keep + picture.quantize(COLORS).getpalette()[:3 * COLORS] + keep[:3] * 256)[:768])
     return picture.quantize(palette=palette, dither=Image.Dither.NONE)
