@@ -50,6 +50,7 @@ WIDTH, HEIGHT = 1000, 900      # of the drawing
 SIZE = (720, 648)              # of the finished pictures
 GROUND = 46                    # height of the grass
 SMALL_STEPS_UNTIL = dt.date(2013, 8, 1)
+COLORS = 120                   # in each picture of the GIF; more makes a smoother sky, but a bigger file
 STEP_MS, MONTH_MS, LANDMARK_MS, LAST_MS = 170, 120, 1300, 5000
 
 
@@ -178,7 +179,6 @@ def draw_frame(times, totals, frame):
     # The road
     past = (times < now - 1e-9) & (totals <= feet)
     x, y = X([times[0], *times[past], now]), Y([0, *totals[past], feet])
-    ax.fill_between(x, GROUND, y, color="black", alpha=.12, lw=0, zorder=3.5)
     ax.plot(x, y, color=ROAD, lw=11, solid_capstyle="round", zorder=6)
     ax.plot(x, y, color=GOLD, lw=1.6, ls=(0, (6, 5)), zorder=6.1)
     draw_cyclist(ax, x[-1] + 22, y[-1] + 5)
@@ -204,7 +204,7 @@ def limit_colors(picture):
     """Use few colors, as a GIF must, but always include the ones that matter in small areas."""
     keep = [round(255 * v) for c in (ORANGE, GOLD, "white", SKIN, ROAD, OUTLINE, GRASS, "#c8a94a") for v in to_rgb(c)]
     palette = Image.new("P", (1, 1))
-    palette.putpalette((keep + picture.quantize(72).getpalette()[:216] + keep[:3] * 256)[:768])
+    palette.putpalette((keep + picture.quantize(COLORS).getpalette()[:3 * COLORS] + keep[:3] * 256)[:768])
     return picture.quantize(palette=palette, dither=Image.Dither.NONE)
 
 
