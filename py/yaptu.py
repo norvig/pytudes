@@ -9,7 +9,7 @@ LEXICAL SUBSTITUTIONS:
 
 & < >
         These characters, if surrounded by whitespace, are replaced by
-        the corresonding HTML entities: &amp;, &lt;, &gt;.
+        the corresponding HTML entities: &amp;, &lt;, &gt;.
 
 EXPRESSION SUBSTITUTIONS:
 
@@ -149,7 +149,7 @@ class Copier:
                 string = '_' + string[1:]
             return string
         elif why == 'copy':
-            # Expand & < > into entitites if surrounded by whitespace
+            # Expand & < > into entities if surrounded by whitespace
             return reg.sub(lambda match: table[match.group(1)], string)
 
     def copyfile(self, filename, ext="html"):
