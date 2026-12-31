@@ -17,7 +17,8 @@ from PIL import Image
 PLAYER = Path(__file__).resolve().parent / "bike_player.html"
 TITLES = {"tiles": "Explorer tiles", "achievements": "Wandrer achievements", "climbing": "Total climbing"}
 NOTEBOOK = "https://github.com/norvig/pytudes/blob/main/ipynb/Bike-Stats.ipynb"  # the page links back to it
-PHOTOS = {"climbing": ("climbs_to_space.jpg", "Parody front page of The Onion: Man Climbs to Space")}  # shown below the player
+PHOTOS = {"climbing": ("climbs_to_space.jpg", "Extra! Extra! Man climbs to space",  # file, text to click to reveal it,
+                       "Parody front page of The Onion: Man Climbs to Space")}      # and description
 KEY_EVERY = 12  # one complete picture in this many; the rest have only the changes since the last one
 
 
@@ -36,11 +37,12 @@ def changes(before, after):
 
 
 def photo_tags():
-    """The HTML for the PHOTOS, which are in the same folder as the page."""
+    """The HTML for the PHOTOS, which are in the same folder as the page. Each is hidden until clicked."""
     return "\n".join(
-        f'  <img class="photo" id="photo-{name}" hidden alt="{alt}" src="data:image/jpeg;base64,'
-        f'{base64.b64encode((PLAYER.parent / file).read_bytes()).decode("ascii")}">'
-        for name, (file, alt) in PHOTOS.items())
+        f'  <details class="photo" id="photo-{name}" hidden><summary>{text}</summary>'
+        f'<img alt="{alt}" src="data:image/jpeg;base64,'
+        f'{base64.b64encode((PLAYER.parent / file).read_bytes()).decode("ascii")}"></details>'
+        for name, (file, text, alt) in PHOTOS.items())
 
 
 def update_player(name, frames, labels, frame_ms, path=PLAYER, lossy=False):
@@ -86,8 +88,9 @@ PAGE = """<!DOCTYPE html>
   #label { min-width: 9.5em; text-align: right; font-variant-numeric: tabular-nums; }
   canvas { display: block; margin: auto; max-width: 100%; max-height: calc(100vh - 215px); min-height: 300px;
            object-fit: contain; background: #fff; border: 1px solid var(--line); }
-  .photo { display: block; margin: 24px auto; max-width: 100%; height: auto; border: 1px solid var(--line); }
-  .photo[hidden] { display: none; }
+  .photo { margin: 24px 0; text-align: center; }
+  .photo summary { cursor: pointer; text-decoration: underline; }
+  .photo img { display: block; margin: 12px auto; max-width: 100%; height: auto; border: 1px solid var(--line); }
   a { color: inherit; margin-right: 8px; }
   p { color: var(--quiet); font-size: 14px; text-align: center; margin: 8px 0; }
 </style>
@@ -203,7 +206,7 @@ $("slider").oninput = () => { stop(); go(+$("slider").value); };
 $("speed").onchange = () => { if (direction) { clearTimeout(timer); wait(); } };
 addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.id === "speed") return;
-  if (e.key === " " && e.target.tagName === "BUTTON") return;  // space presses the button
+  if (e.key === " " && ["BUTTON", "SUMMARY"].includes(e.target.tagName)) return;  // space presses it
   const action = {" ": () => direction ? stop() : run(1), ArrowLeft: actions.back, ArrowRight: actions.next,
                   Home: actions.first, End: actions.last, r: actions.reverse, R: actions.reverse}[e.key];
   if (action) { e.preventDefault(); action(); }
