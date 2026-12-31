@@ -90,6 +90,7 @@ PAGE = """<!DOCTYPE html>
   h2 { font-size: 22px; margin: 36px 0 14px; padding-top: 12px; border-top: 1px solid var(--line); }
   p { margin: 0; color: var(--quiet); }
   a { color: inherit; }
+  .note { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); }
   section { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 28px 24px; align-items: end; }
   figure { margin: 0; }
   img { display: block; width: 100%; height: auto; border-radius: 4px; }
@@ -105,6 +106,7 @@ PAGE = """<!DOCTYPE html>
 See also my <a href="https://github.com/norvig/pytudes/blob/main/ipynb/Bike-Stats.ipynb">bike stats notebook</a>
 and <a href="bike_player.html">bike animations</a>.</p>
 <!--BIKES-->
+<p class="note">The Fargo, Seven, and Cervélo were used for additional miles before I started regularly recording rides.</p>
 </main>
 </body>
 </html>
