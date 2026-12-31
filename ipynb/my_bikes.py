@@ -2,18 +2,25 @@
 
 Run `python3 my_bikes.py` to bring the years and miles up to date (it takes a minute or two). The rides
 come from Strava, by way of miles_by_bike.py. The page is a single file, with the photos inside it.
+Run `python3 my_bikes.py --no-fetch` to remake the page without asking Strava, when there are no new rides
+(say, after editing a description). It uses the miles saved by the last full run, in my_bikes_miles.tsv.
 To add a bike, put its photo in the bike_photos folder and add a line to PHOTOS.
+To say something about a bike, put the text in DESCRIPTIONS; it goes under the name, years, and miles.
 """
 
+import argparse
 import base64
 from datetime import date
 from html import escape
 from pathlib import Path
 
+import pandas as pd
+
 import miles_by_bike
 
 HERE = Path(__file__).resolve().parent
 PAGE_FILE = HERE / "my_bikes.html"
+MILES_FILE = HERE / "my_bikes_miles.tsv"  # the miles for each bike and year, from the last fetch
 
 # {row of the miles table: (photo, name for the caption, description of the photo)}
 PHOTOS = {
@@ -31,6 +38,39 @@ PHOTOS = {
     "Salsa Fargo": ("fargo.jpg", "Salsa Fargo", "Titanium bike with drop bars, locked to a rack shaped like a cyclist with a coffee-cup head"),
     "Seven": ("seven.jpg", "Seven", "Two riders in Tour de Cure jerseys; the Seven has yellow handlebar tape"),
     "Cervelo": ("cervelo.jpg", "Cervélo", "Black and white road bike against a white sheet")}
+
+# {row of the miles table: text to show under the bike's name, years, and miles}
+# Type between the triple quotes. About 130 characters fills two lines on a wide screen. The text can
+# run over several lines here; the page wraps it to fit. A bike with no text just shows its caption.
+DESCRIPTIONS = {
+    "Beaux Jaxson": """Bought for an Oregon Outback bikepacking trip that got cancelled, but a great bike for off-road, replacing most of my MTB needs. Jason at Bearclaw was a pleasure to work with.""",
+
+    "Creo": """I wanted an e-bike to keep up with the younger, stronger riders in the Google group. This has been everything I wanted.""",
+
+    "Trek Fuel": """After several failed efforts with heavier MTBs, I like this one better. But I can still use a gravel bike on most of my offroad rides.""",
+
+    "Platypus": """I wanted a commuter/shopping bike that I would love, that has a history, and that wouldn't be a thief's first target when parked. This has been great, plus I got a chance to search [purple bike accessories] and buy them all, and I got to meet Grant Peterson at his shop.""",
+
+    "Allied": """I really liked my Thesis gravel bike, but didn't like swapping wheels all the time, so I got a dedicated all-road bike. Christian did an awesome job of building it and fitting it to me.""",
+
+    "Moots": """I enjoyed the old used Ti Seven I was riding, so I had Kat Kim spec this bike for me, my first with electronic shifting.""",
+
+    "Thesis": """I didn't like heavy MTBs, but also felt the 27mm tires on my Moots couldn't handle offroad trails. The Thesis was the perfect solution. Replaced by the combination of Creo and Beaux Jaxson; donated to Live in Peace Bike Shop.""",
+
+    "GBike": """As the Google campus expanded, I spent more and more time riding between campus buildings.""",
+
+    "Giant": """I wanted to try an e-MTB, but this one was too heavy for me, so I quickly gave it up.""",
+
+    "Priority Ace": """When I got a job at Stanford, all my bikes were too nice to park outside, so I decided to try my first singlespeed, and first Gates drive. Eventually replaced it with the Platypus, so that I could ride hills more easily. Donated to Live in Peace Bike Shop.""",
+
+    "Helix Folding": """A kickstarter project, I intended it as a graduation present for Bella in 2016, but it wasn't delivered until 2020. I rode it for a few months until Bella was ready to take it.""",
+
+    "Salsa Fargo": """My first try at an off-road bike; it wasn't exactly what I needed, and the mechanical brakes were never quite right. Sold it to a Googler who was interested in a Titanium ride.""",
+
+    "Seven": """After selling the Cervélo to a Googler, I found a ten-year-old Ti Seven ID8. It was a great bike for me, but eventually I wanted a new Moots built especially for me, and I sold the Seven back to the previous owner. I remember he said his father gave it to him, and when I called him back he had just had a baby boy, so hopefully it will soon be in its third generation within the family.""",
+
+    "Cervelo": """My first "serious" bike, a mere 15 pounds, an old Danish CSC team bike off of Craigslist. But the bottom bracket creaked, and I felt it was trying to tell me "A real racer would weigh 30 kilos less than you".""",
+}
 
 ESTIMATED = {"GBike"}  # some of the miles are estimates
 
@@ -58,19 +98,37 @@ def figure(last, first, bike, miles, this_year):
     data = base64.b64encode((HERE / "bike_photos" / photo).read_bytes()).decode("ascii")
     years = f"{first}–now" if last == this_year and first < last else f"{first}–{last}" if first < last else f"{first}"
     note = " (some estimated)" if bike in ESTIMATED else ""
+    text = DESCRIPTIONS.get(bike, "").strip()
+    description = f'\n<p class="about">{text}</p>' if text else ""
     return (f'<figure><img alt="{escape(alt)}" src="data:image/jpeg;base64,{data}">\n'
-            f'<figcaption><b>{escape(name)}</b><span>{years}</span><span>{miles:,.0f} miles{note}</span></figcaption></figure>')
+            f'<figcaption><b>{escape(name)}</b><span>{years}</span><span>{miles:,.0f} miles{note}</span></figcaption>{description}</figure>')
 
 
-def write_page(table, path=PAGE_FILE):
+def fetch_miles():
+    """Get the miles table from Strava, and save it, with today's date on the first line, for --no-fetch."""
+    table, today = miles_by_bike.miles_table(miles_by_bike.read_rides()), date.today()
+    MILES_FILE.write_text(f"# {today}\n" + table.to_csv(sep="\t"), encoding="utf-8")
+    return table, today
+
+
+def saved_miles():
+    """The miles table from the last fetch, and the date of that fetch."""
+    if not MILES_FILE.exists():
+        raise SystemExit(f"There is no {MILES_FILE.name} yet; run my_bikes.py once without --no-fetch")
+    with open(MILES_FILE, encoding="utf-8") as file:
+        day = date.fromisoformat(file.readline().strip("# \n"))
+        return pd.read_csv(file, sep="\t", index_col=0), day
+
+
+def write_page(table, day, path=PAGE_FILE):
+    """Write the page; `day` is when the miles came from Strava."""
     this_year = int(max(table.columns))
     groups = {"Riding now": [], "Past bikes": []}
     for last, *rest in bike_years(table):
         groups["Riding now" if last == this_year else "Past bikes"].append(figure(last, *rest, this_year))
     body = "\n".join(f"<h2>{title}</h2>\n<section>\n" + "\n".join(figures) + "\n</section>" for title, figures in groups.items())
-    today = date.today()
-    path.write_text(PAGE.replace("<!--BIKES-->", body).replace("DATE", f"{today:%B} {today.day}, {today.year}"), encoding="utf-8")
-    print(f"{path.name}: {sum(map(len, groups.values()))} bikes")
+    path.write_text(PAGE.replace("DATE", f"{day:%B} {day.day}, {day.year}").replace("<!--BIKES-->", body), encoding="utf-8")
+    print(f"{path.name}: {sum(map(len, groups.values()))} bikes, miles as of {day}")
 
 
 PAGE = """<!DOCTYPE html>
@@ -91,12 +149,13 @@ PAGE = """<!DOCTYPE html>
   p { margin: 0; color: var(--quiet); }
   a { color: inherit; }
   .note { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); }
-  section { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 28px 24px; align-items: end; }
+  section { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 28px 24px; align-items: start; }
   figure { margin: 0; }
   img { display: block; width: 100%; height: auto; border-radius: 4px; }
   figcaption { display: flex; flex-wrap: wrap; gap: 0 14px; padding-top: 8px; font-variant-numeric: tabular-nums; }
   figcaption b { flex: 1 1 auto; }
   figcaption span { color: var(--quiet); }
+  .about { margin-top: 2px; font-size: 16px; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -114,4 +173,6 @@ and <a href="bike_player.html">bike animations</a>.</p>
 
 
 if __name__ == "__main__":
-    write_page(miles_by_bike.miles_table(miles_by_bike.read_rides()))
+    parser = argparse.ArgumentParser(description="Write my_bikes.html, a page of photos of my bikes")
+    parser.add_argument("--no-fetch", action="store_true", help="use the miles from the last run; don't ask Strava")
+    write_page(*(saved_miles() if parser.parse_args().no_fetch else fetch_miles()))
