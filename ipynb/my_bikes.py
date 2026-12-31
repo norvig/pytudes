@@ -1,4 +1,5 @@
 """Write my_bikes.html: photos of my bikes, most recent first, with the years and miles for each.
+Also write my_bikes.jpg: a strip of small photos of the bikes I ride now, for Bike-Stats.ipynb.
 
 Run `python3 my_bikes.py` to bring the years and miles up to date (it takes a minute or two). The rides
 come from Strava, by way of miles_by_bike.py. The page is a single file, with the photos inside it.
@@ -15,11 +16,13 @@ from html import escape
 from pathlib import Path
 
 import pandas as pd
+from PIL import Image, ImageOps
 
 import miles_by_bike
 
 HERE = Path(__file__).resolve().parent
 PAGE_FILE = HERE / "my_bikes.html"
+STRIP_FILE = HERE / "my_bikes.jpg"
 MILES_FILE = HERE / "my_bikes_miles.tsv"  # the miles for each bike and year, from the last fetch
 
 # {row of the miles table: (photo, name for the caption, description of the photo)}
@@ -134,6 +137,18 @@ def write_page(table, day, path=PAGE_FILE):
     print(f"{path.name}: {sum(map(len, groups.values()))} bikes, miles as of {day}")
 
 
+def write_strip(table, path=STRIP_FILE, size=(320, 240), gap=8):
+    """Write a picture with a small photo of each bike I ride now, side by side, in the same order as the page."""
+    photos = [PHOTOS[bike][0] for _, _, bike, _ in bike_years(table) if bike not in PAST_BIKES]
+    width, height = size
+    strip = Image.new("RGB", (len(photos) * (width + gap) - gap, height), "white")
+    for i, photo in enumerate(photos):
+        with Image.open(HERE / "bike_photos" / photo) as image:
+            strip.paste(ImageOps.fit(image.convert("RGB"), size, Image.Resampling.LANCZOS), (i * (width + gap), 0))
+    strip.save(path, quality=85)
+    print(f"{path.name}: {len(photos)} bikes")
+
+
 PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -178,4 +193,6 @@ and <a href="bike_player.html">bike animations</a>.</p>
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Write my_bikes.html, a page of photos of my bikes")
     parser.add_argument("--no-fetch", action="store_true", help="use the miles from the last run; don't ask Strava")
-    write_page(*(saved_miles() if parser.parse_args().no_fetch else fetch_miles()))
+    table, day = saved_miles() if parser.parse_args().no_fetch else fetch_miles()
+    write_page(table, day)
+    write_strip(table)
