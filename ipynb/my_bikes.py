@@ -47,30 +47,33 @@ DESCRIPTIONS = {
 
     "Creo": """I wanted an e-bike to keep up with the younger, stronger riders in the Google group. This has been everything I wanted.""",
 
-    "Trek Fuel": """After several failed efforts with heavier MTBs, I like this one better. But I can still use a gravel bike on most of my offroad rides.""",
+    "Trek Fuel": """After several failed efforts with heavier MTBs, I like this one better. But I can still use a gravel bike on most of my off-road rides.""",
 
-    "Platypus": """I wanted a commuter/shopping bike that I would love, that has a history, and that wouldn't be a thief's first target when parked. This has been great, plus I got a chance to search [purple bike accessories] and buy them all, and I got to meet Grant Peterson at his shop.""",
+    "Platypus": """I wanted a commuter/shopping bike that I would love, that has a history, and that wouldn't be a thief's first target when parked. This has been great, plus I got a chance to search <a href="https://www.google.com/search?q=purple+bike+accessories">[purple bike accessories]</a> and buy them all, and I got to meet Grant Petersen at his shop.""",
 
     "Allied": """I really liked my Thesis gravel bike, but didn't like swapping wheels all the time, so I got a dedicated all-road bike. Christian did an awesome job of building it and fitting it to me.""",
 
     "Moots": """I enjoyed the old used Ti Seven I was riding, so I had Kat Kim spec this bike for me, my first with electronic shifting.""",
 
-    "Thesis": """I didn't like heavy MTBs, but also felt the 27mm tires on my Moots couldn't handle offroad trails. The Thesis was the perfect solution. Replaced by the combination of Creo and Beaux Jaxson; donated to Live in Peace Bike Shop.""",
+    "Thesis": """I didn't like heavy MTBs, but also felt the 27mm tires on my Moots couldn't handle off-road trails. The Thesis was the perfect solution. Replaced by the combination of Creo and Beaux Jaxson; donated to Live in Peace Bike Shop.""",
 
     "GBike": """As the Google campus expanded, I spent more and more time riding between campus buildings.""",
 
     "Giant": """I wanted to try an e-MTB, but this one was too heavy for me, so I quickly gave it up.""",
 
-    "Priority Ace": """When I got a job at Stanford, all my bikes were too nice to park outside, so I decided to try my first singlespeed, and first Gates drive. Eventually replaced it with the Platypus, so that I could ride hills more easily. Donated to Live in Peace Bike Shop.""",
+    "Priority Ace": """When I got a job at Stanford, all my bikes were too nice to park outside, so I decided to try my first single-speed, and first Gates drive. Eventually replaced it with the Platypus, so that I could ride hills more easily. Donated to Live in Peace Bike Shop.""",
 
-    "Helix Folding": """A kickstarter project, I intended it as a graduation present for Bella in 2016, but it wasn't delivered until 2020. I rode it for a few months until Bella was ready to take it.""",
+    "Helix Folding": """This was a Kickstarter project that I intended as a graduation present for Bella in 2016, but it wasn't delivered until 2020. I rode it for a few months until Bella was ready to take it.""",
 
-    "Salsa Fargo": """My first try at an off-road bike; it wasn't exactly what I needed, and the mechanical brakes were never quite right. Sold it to a Googler who was interested in a Titanium ride.""",
+    "Salsa Fargo": """My first try at an off-road bike; it wasn't exactly what I needed, and the mechanical brakes were never quite right. Sold it to a Googler who was interested in a titanium ride.""",
 
-    "Seven": """After selling the Cervélo to a Googler, I found a ten-year-old Ti Seven ID8. It was a great bike for me, but eventually I wanted a new Moots built especially for me, and I sold the Seven back to the previous owner. I remember he said his father gave it to him, and when I called him back he had just had a baby boy, so hopefully it will soon be in its third generation within the family.""",
+    "Seven": """A ten-year-old Ti Seven ID8, and a great bike for me. When I decided to get a Moots built especially for me, I sold it back to the previous owner. His father had given it to him, and he had just had a baby boy, so I hope it will soon be in its third generation in the family.""",
 
     "Cervelo": """My first "serious" bike, a mere 15 pounds, an old Danish CSC team bike off of Craigslist. But the bottom bracket creaked, and I felt it was trying to tell me "A real racer would weigh 30 kilos less than you".""",
 }
+
+# The bikes I no longer ride; all the others go under "Riding now". Add a bike here when it is retired.
+PAST_BIKES = {"Thesis", "GBike", "Giant", "Priority Ace", "Helix Folding", "Salsa Fargo", "Seven", "Cervelo"}
 
 ESTIMATED = {"GBike"}  # some of the miles are estimates
 
@@ -96,7 +99,7 @@ def figure(last, first, bike, miles, this_year):
     """The HTML for one photo and its caption."""
     photo, name, alt = PHOTOS[bike]
     data = base64.b64encode((HERE / "bike_photos" / photo).read_bytes()).decode("ascii")
-    years = f"{first}–now" if last == this_year and first < last else f"{first}–{last}" if first < last else f"{first}"
+    years = f"{first}–now" if bike not in PAST_BIKES and first < this_year else f"{first}–{last}" if first < last else f"{first}"
     note = " (some estimated)" if bike in ESTIMATED else ""
     text = DESCRIPTIONS.get(bike, "").strip()
     description = f'\n<p class="about">{text}</p>' if text else ""
@@ -124,8 +127,8 @@ def write_page(table, day, path=PAGE_FILE):
     """Write the page; `day` is when the miles came from Strava."""
     this_year = int(max(table.columns))
     groups = {"Riding now": [], "Past bikes": []}
-    for last, *rest in bike_years(table):
-        groups["Riding now" if last == this_year else "Past bikes"].append(figure(last, *rest, this_year))
+    for last, first, bike, miles in bike_years(table):
+        groups["Past bikes" if bike in PAST_BIKES else "Riding now"].append(figure(last, first, bike, miles, this_year))
     body = "\n".join(f"<h2>{title}</h2>\n<section>\n" + "\n".join(figures) + "\n</section>" for title, figures in groups.items())
     path.write_text(PAGE.replace("DATE", f"{day:%B} {day.day}, {day.year}").replace("<!--BIKES-->", body), encoding="utf-8")
     print(f"{path.name}: {sum(map(len, groups.values()))} bikes, miles as of {day}")
